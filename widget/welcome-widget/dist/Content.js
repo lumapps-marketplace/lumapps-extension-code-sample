@@ -1129,7 +1129,7 @@ define('Content', ['react', '@lumx/react', 'lumapps-sdk-js'], function (
                                         _objectSpread(
                                             {},
                                             {
-                                                color: theme === react_.Theme.dark ? 'wihte' : 'black',
+                                                color: theme === react_.Theme.dark ? 'white' : 'black',
                                                 fontSize: fontSize ? fontSize.value : 16,
                                             },
                                         ),
