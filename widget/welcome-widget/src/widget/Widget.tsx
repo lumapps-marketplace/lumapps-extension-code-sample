@@ -27,60 +27,63 @@ type WidgetProps = import("lumapps-sdk-js").ContentComponent<
 >;
 
 const Widget: WidgetProps = ({
-   value = {},
-   globalValue = {},
-   theme = Theme.light,
+  value = {},
+  globalValue = {},
+  theme = Theme.light,
 }) => {
-   const { displayWelcome, fontSize, comaPosition } = value;
-   const { firstName } = useCurrentUser();
-   const hour = new Date().getHours();
+  const { displayWelcome, fontSize, comaPosition } = value;
+  const { firstName } = useCurrentUser();
+  const hour = new Date().getHours();
 
-   let welcomeId = "";
-   if (hour < 12) welcomeId = "good_morning";
-   else if (hour < 18) welcomeId = "good_afternoon";
-   else welcomeId = "good_evening";
+  let welcomeId = "";
+  if (hour < 12) welcomeId = "good_morning";
+  else if (hour < 18) welcomeId = "good_afternoon";
+  else welcomeId = "good_evening";
 
-   const getStyle = () => {
-      return {
-         color: theme === Theme.dark ? "wihte" : "black",
-         fontSize: fontSize ? fontSize.value : 16,
-      };
-   };
+  const getStyle = () => {
+    return {
+      color: theme === Theme.dark ? "white" : "black",
+      fontSize: fontSize ? fontSize.value : 16,
+    };
+  };
 
-   return (
-      <div
-         className="widget-welcome"
-         style={{ ...getStyle(), overflowWrap: "anywhere",  }}
-      >
-         {displayWelcome ? (
-            <FormattedMessage id={welcomeId}></FormattedMessage>
-         ) : (
-            <FormattedMessage id="welcome"></FormattedMessage>
-         )}
-         {comaPosition && comaPosition.value === "before" && ","}
-         <span>{" " + firstName}</span>
-         {!comaPosition || (comaPosition.value === "after" && ",")}
-      </div>
-   );
+  return (
+    <div
+      className="widget-welcome"
+      style={{ ...getStyle(), overflowWrap: "anywhere" }}
+    >
+      {displayWelcome ? (
+        <FormattedMessage id={welcomeId}></FormattedMessage>
+      ) : (
+        <FormattedMessage id="welcome"></FormattedMessage>
+      )}
+      {comaPosition && comaPosition.value === "before" && ","}
+      <span>{" " + firstName}</span>
+      {!comaPosition || (comaPosition.value === "after" && ",")}
+    </div>
+  );
 };
 
 const NotificationAwareWidget: WidgetProps = (props) => {
   const { displayLanguage } = useLanguage();
-  const messages: Record<string, Record<string, string>> = React.useMemo(() => ({
-    en: messagesEn,
-    fr: messagesFr,
-    de: messagesDe,
-    es: messagesEs,
-    jp: messagesJp,
-    ja: messagesJp,
-    it: messagesIt,
-    ch: messagesCh,
-    nl: messagesNl,
-    pl: messagesPl,
-    pt: messagesPt,
-    "pt-BR": messagesPtBr,
-    "pt-br": messagesPtBr,
-  }), []);
+  const messages: Record<string, Record<string, string>> = React.useMemo(
+    () => ({
+      en: messagesEn,
+      fr: messagesFr,
+      de: messagesDe,
+      es: messagesEs,
+      jp: messagesJp,
+      ja: messagesJp,
+      it: messagesIt,
+      ch: messagesCh,
+      nl: messagesNl,
+      pl: messagesPl,
+      pt: messagesPt,
+      "pt-BR": messagesPtBr,
+      "pt-br": messagesPtBr,
+    }),
+    [],
+  );
 
   const lang = useMemo(
     () =>
